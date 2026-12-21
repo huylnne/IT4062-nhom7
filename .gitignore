@@ -11,3 +11,8 @@ tests/unit_test-asan
 tests/fake_peer-asan
 tests/fake_tracker-asan
 .demo-*/
+dl_Duc/
+dl_hieu/
+dl_hieu1/
+__pycache__/
+*.pyc
