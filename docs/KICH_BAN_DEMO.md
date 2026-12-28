@@ -13,7 +13,7 @@ nữa (trừ lúc build và lúc đối chiếu `sha256sum`).
 ## 0. Chuẩn bị trước khi thầy vào phòng
 
 ```bash
-cd /home/huy/network-programming/btl
+cd <đường-dẫn-tới-repo>/btl
 make
 ```
 Đảm bảo build sạch, `bin/tracker` và `bin/peer` đã có.
@@ -22,9 +22,15 @@ make
 python3 tools/testui/server.py
 ```
 mở trình duyệt `http://127.0.0.1:8765` — để tab này mở sẵn suốt buổi demo.
+Đường dẫn gõ vào các ô lệnh của Test UI (`share`, `get`, ...) được peer
+hiểu tương đối so với thư mục gốc repo (`btl/`), vì tiến trình peer do
+Test UI khởi động chạy với thư mục làm việc là `btl/`.
 
-Sẵn 1 file lớn để demo tải/hủy cho ấn tượng (khỏi cần sinh file demo
-riêng): `dl_hieu1/bigfile_1.8GB.bin` đã có sẵn trong repo.
+Cần 1 file lớn để demo tải/hủy cho ấn tượng — sinh trước buổi demo
+(không commit file lớn vào git):
+```bash
+truncate -s 1800M dl_hieu1/bigfile_1.8GB.bin
+```
 
 ---
 
@@ -34,8 +40,8 @@ Nói trước vài câu: hệ thống gồm 2 vai trò —
 - **Tracker**: giữ danh sách "ai đang share file gì", không lưu file
   thật, chỉ làm trung gian giới thiệu.
 - **Peer**: vừa có thể chia sẻ file của mình, vừa tải file của người
-  khác, dữ liệu đi thẳng peer-to-peer (qua Tracker relay), không qua
-  máy chủ trung tâm.
+  khác. Dữ liệu không đi thẳng giữa hai Peer — mọi chunk đều đi qua
+  Tracker (relay thuần), Tracker chỉ chuyển tiếp chứ không lưu file.
 
 Rồi mới bắt đầu bật tracker lên.
 
@@ -51,10 +57,11 @@ vai người chia sẻ file, bob đóng vai người đi tải."
 
 Ở panel `alice`, gõ:
 ```
-share /mnt/c/Users/LEGION/Downloads/20225858_LeNgocHuy.pdf
+share <file-path>
 ```
-(đổi path thành file thật bạn muốn demo — xem `docs/HUONG_DAN_DEMO.md`
-nếu quên cách trỏ sang file bên Windows từ WSL)
+(`<file-path>` là file thật bạn muốn demo, đường dẫn tương đối tính từ
+thư mục repo `btl/` — xem `docs/HUONG_DAN_DEMO.md` nếu cần trỏ sang file
+bên Windows từ WSL)
 
 → thấy `SHARED ...` — tức là Tracker đã ghi nhận.
 
@@ -74,21 +81,22 @@ sai tên) để thấy phản hồi rõ ràng cả 2 trường hợp.
 
 Ở panel `bob`, gõ:
 ```
-get alice 20225858_LeNgocHuy.pdf
+get alice <tên-file>
 ```
-(thay đúng tên file đã share ở bước 2)
+(`<tên-file>` là tên file đã share ở bước 2)
 
 → Log hiện `PROGRESS` chạy liên tục (phần trăm, số chunk, tốc độ), cuối
 cùng in `DOWNLOADED`.
 
-**Lời thoại:** "File không đi qua Tracker, Tracker chỉ đứng ra giới
-thiệu 2 bên biết địa chỉ nhau, sau đó bob tải thẳng từ alice."
+**Lời thoại:** "File không đi thẳng giữa 2 Peer — mọi chunk đều đi qua
+Tracker, nhưng Tracker chỉ chuyển tiếp trong RAM chứ không ghi file
+xuống đĩa."
 
 Chứng minh file tải về đúng y hệt file gốc — mở 1 terminal thường
 (ngoài Test UI), gõ:
 ```bash
-sha256sum /mnt/c/Users/LEGION/Downloads/20225858_LeNgocHuy.pdf
-sha256sum /home/huy/network-programming/btl/dl_bob/20225858_LeNgocHuy.pdf
+sha256sum <file-path>
+sha256sum dl_bob/<tên-file>
 ```
 2 dòng hash phải giống hệt nhau — đây là bằng chứng rõ ràng nhất cho
 "truyền đúng và đủ".
@@ -98,12 +106,12 @@ sha256sum /home/huy/network-programming/btl/dl_bob/20225858_LeNgocHuy.pdf
 ## 4. Hủy giữa chừng / nguồn biến mất giữa chừng
 
 Cần 1 file đủ lớn để có vài giây "đang tải dở" (file PDF vài MB có khi
-tải nhanh quá, nên demo đoạn này tốt nhất với file lớn hơn) — dùng ngay
-file có sẵn `dl_hieu1/bigfile_1.8GB.bin`:
+tải nhanh quá, nên demo đoạn này tốt nhất với file lớn hơn) — dùng file
+đã sinh ở bước 0, `dl_hieu1/bigfile_1.8GB.bin`:
 
 Panel `alice`, gõ:
 ```
-share /home/huy/network-programming/btl/dl_hieu1/bigfile_1.8GB.bin
+share dl_hieu1/bigfile_1.8GB.bin
 ```
 
 - **Hủy tải:** panel `bob` gõ `get alice bigfile_1.8GB.bin`, ngay khi

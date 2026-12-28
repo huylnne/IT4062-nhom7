@@ -21,12 +21,15 @@ xong". Demo dưới đây đi lần lượt từng ý, mỗi ý có lệnh cụ 
 kỳ vọng.
 
 Chuẩn bị: 3 terminal (Tracker, alice, bob), đều `cd` vào thư mục
-project. Dùng luôn file thật có sẵn trong `~/Downloads`, ví dụ
-`~/Downloads/b.pdf` (thay bằng đường dẫn file của m nếu khác — tên có
-dấu/khoảng trắng vẫn chạy được, không cần ngoặc kép). Xem trước kích
-thước thật để đối chiếu với output:
+project. Dùng luôn 1 file thật bất kỳ để demo, gọi tắt là `<file-path>`
+bên dưới (thay bằng đường dẫn file thật của bạn — tên có dấu/khoảng
+trắng vẫn chạy được, không cần ngoặc kép; đường dẫn tương đối được peer
+hiểu tính từ thư mục chạy `bin/peer`, tức thư mục project). Các ví dụ
+output bên dưới giả định file đó tên `b.pdf` (tên hiển thị khi `share`
+= phần sau `/` cuối của `<file-path>`) — đổi lại cho khớp tên file thật
+của bạn khi demo. Xem trước kích thước thật để đối chiếu với output:
 ```sh
-stat -c '%s' ~/Downloads/b.pdf
+stat -c '%s' <file-path>
 ```
 
 **Terminal 1 — Tracker:**
@@ -39,19 +42,19 @@ bin/tracker --port 9000
 **Terminal 2 — alice:**
 ```sh
 bin/peer --tracker 127.0.0.1:9000 --user alice --dl dl_alice
-share /home/huy/Downloads/b.pdf
+share <file-path>
 shares
 ```
 Kỳ vọng: `SHARED b.pdf <size>` (`<size>` = số byte thật của file, xem
 `stat` ở trên), rồi `shares` liệt kê lại đúng file đó
-(`SHARE_ENTRY b.pdf <size> /home/huy/Downloads/b.pdf`, `SHARES_END 1`)
+(`SHARE_ENTRY b.pdf <size> <file-path>`, `SHARES_END 1`)
 — chứng minh Tracker đã ghi nhận catalog.
 
 Thử gỡ chia sẻ rồi chia sẻ lại, để chứng minh Tracker cập nhật catalog
 theo thời gian thực:
 ```sh
 unshare b.pdf
-share /home/huy/Downloads/b.pdf
+share <file-path>
 ```
 Kỳ vọng `UNSHARED b.pdf` rồi `SHARED b.pdf <size>` lại.
 
@@ -90,7 +93,7 @@ lập (alice và bob không hề gọi trực tiếp lẫn nhau).
 
 Kiểm tra ngay sau bước 0.3:
 ```sh
-sha256sum /home/huy/Downloads/b.pdf dl_bob/b.pdf
+sha256sum <file-path> dl_bob/b.pdf
 ```
 → 2 hash trùng nhau: file lớn vẫn truyền đúng và đủ dù đi qua relay.
 
@@ -140,7 +143,7 @@ tools/demo.sh menu --size-mb 1536     # muốn demo file LỚN (~1.5 GiB) để 
                                        # rõ "truyền file lớn đúng và đủ" (yêu
                                        # cầu 4) — PROGRESS chạy đủ lâu để giải
                                        # thích, không chớp mắt đã xong
-tools/demo.sh menu --file /home/huy/Downloads/phim.mp4   # hoặc dùng file thật
+tools/demo.sh menu --file <file-path>   # hoặc dùng file thật
 ```
 
 Script chỉ khởi động sẵn Tracker + alice + bob (kết nối xong, sẵn sàng),
@@ -175,7 +178,7 @@ tools/demo.sh            # kịch bản cơ bản: mục 0.1-0.4 ở trên, file
 tools/demo.sh faults     # thêm kịch bản fault-injection (mục 0.4/0.5)
 tools/demo.sh reconnect  # thêm kịch bản Tracker mất kết nối & tự nối lại
 tools/demo.sh all        # chạy nối tiếp cả 3 kịch bản trên
-tools/demo.sh --file /home/huy/Downloads/b.pdf   # dùng file thật thay vì file sinh tự động
+tools/demo.sh --file <file-path>   # dùng file thật thay vì file sinh tự động
 ```
 
 Script dùng `tmux` để mở sẵn 4 pane (tracker, control, alice, bob), tự gõ
@@ -296,12 +299,12 @@ sánh hiệu năng RWND vs cửa sổ cố định.
 Chuẩn bị trước:
 - 3 terminal, tất cả `cd` vào thư mục project đã build (`cd btl` hoặc
   thư mục repo tương ứng).
-- 1 file để chia sẻ — dùng luôn file thật trong `~/Downloads`, ví dụ
-  `/home/huy/Downloads/b.pdf` (tên có dấu/khoảng trắng vẫn chạy được,
-  không cần ngoặc kép; có thể thay bằng file khác, miễn đủ lớn để thấy
-  rõ `PROGRESS` chạy qua nhiều dòng). Xem trước kích thước thật:
+- 1 file thật bất kỳ để chia sẻ, gọi tắt là `<file-path>` bên dưới
+  (tên có dấu/khoảng trắng vẫn chạy được, không cần ngoặc kép; nên chọn
+  file đủ lớn để thấy rõ `PROGRESS` chạy qua nhiều dòng). Xem trước
+  kích thước thật:
   ```sh
-  stat -c '%s' /home/huy/Downloads/b.pdf
+  stat -c '%s' <file-path>
   ```
 
 Click đúng cửa sổ terminal trước khi gõ, và luôn đợi chương trình in
@@ -324,7 +327,7 @@ bin/peer --tracker 127.0.0.1:9000 --user alice --dl dl_alice
 ```
 Đợi `READY user=alice`, rồi gõ:
 ```
-share /home/huy/Downloads/b.pdf
+share <file-path>
 ```
 Kỳ vọng: `SHARED b.pdf <size>` (`<size>` = số byte thật, xem `stat` ở
 trên).
@@ -362,7 +365,7 @@ SENT_OK tid=1 name=b.pdf
 Kiểm tra file tải về đúng (chạy ở terminal bất kỳ đang rảnh, hoặc mở
 thêm 1 terminal phụ):
 ```sh
-sha256sum /home/huy/Downloads/b.pdf dl_bob/b.pdf
+sha256sum <file-path> dl_bob/b.pdf
 ```
 → 2 hash phải trùng nhau. Đây là phần kết quả quan trọng nhất, nên
 nói rõ với người xem demo.
@@ -375,7 +378,7 @@ bin/peer --tracker 127.0.0.1:9000 --user alice --dl dl_alice --fault-drop=3,7 --
 ```
 Đợi `READY`, gõ lại:
 ```
-share /home/huy/Downloads/b.pdf
+share <file-path>
 ```
 
 Ở terminal 3 (bob), `quit` rồi chạy lại, tải lại file:

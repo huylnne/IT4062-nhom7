@@ -18,6 +18,20 @@ repo vì đã có thư mục nguồn `tracker/`, `peer/` cùng tên — xem NOTE
 Cờ biên dịch: `-std=c11 -Wall -Wextra -Werror -O2 -g -D_GNU_SOURCE
 -D_FILE_OFFSET_BITS=64`, liên kết `-pthread`. Không cảnh báo nào được phép.
 
+## Chạy giao diện
+
+Có sẵn 1 giao diện web nhẹ để khởi động Tracker/Peer và gõ lệnh mà
+không cần mở nhiều terminal:
+
+```sh
+make clean && make
+python3 tools/testui/server.py
+```
+
+rồi mở `http://127.0.0.1:8765` (chạy được trên Linux hoặc WSL). Xem
+`docs/HUONG_DAN_DEMO.md` để biết cách dùng chi tiết và
+`docs/KICH_BAN_DEMO.md` để có sẵn kịch bản demo từng bước.
+
 ## Chạy Tracker
 
 ```sh
