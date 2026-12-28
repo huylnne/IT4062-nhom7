@@ -43,7 +43,7 @@ Báo cáo trình bày thiết kế hệ thống chia sẻ file qua Tracker theo 
 
 ## 1. Mục tiêu và yêu cầu
 
-Hệ thống cho phép nhiều người gửi file cho nhau qua một server trung gian gọi là Tracker. Tracker không giữ file; nó chỉ biết ai đang online, ai đang chia sẻ file gì, và nối người cần file với người có file.
+Hệ thống cho phép nhiều người gửi file cho nhau qua một server trung gian gọi là Tracker. Tracker không giữ file trên đĩa; nó giữ danh sách ai đang online, ai đang chia sẻ file gì, mở phiên tải giữa người cần file và người có file, và relay toàn bộ dữ liệu file (chunk) của phiên đó qua chính nó.
 
 - Người chia sẻ: công bố file mình có, gỡ đi khi không muốn chia sẻ nữa.
 - Người tải: xem danh sách file, tìm theo tên, tải về và theo dõi phần trăm hoàn thành.

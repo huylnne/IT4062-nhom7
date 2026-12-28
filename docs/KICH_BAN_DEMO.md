@@ -13,7 +13,7 @@ nữa (trừ lúc build và lúc đối chiếu `sha256sum`).
 ## 0. Chuẩn bị trước khi thầy vào phòng
 
 ```bash
-cd <đường-dẫn-tới-repo>/btl
+cd <đường-dẫn-tới-repo>    # thư mục gốc repo sau khi clone (IT4062-nhom7)
 make
 ```
 Đảm bảo build sạch, `bin/tracker` và `bin/peer` đã có.
@@ -23,13 +23,13 @@ python3 tools/testui/server.py
 ```
 mở trình duyệt `http://127.0.0.1:8765` — để tab này mở sẵn suốt buổi demo.
 Đường dẫn gõ vào các ô lệnh của Test UI (`share`, `get`, ...) được peer
-hiểu tương đối so với thư mục gốc repo (`btl/`), vì tiến trình peer do
-Test UI khởi động chạy với thư mục làm việc là `btl/`.
+hiểu tương đối so với thư mục gốc repo, vì tiến trình peer do Test UI
+khởi động chạy với thư mục làm việc là thư mục gốc repo đó.
 
 Cần 1 file lớn để demo tải/hủy cho ấn tượng — sinh trước buổi demo
 (không commit file lớn vào git):
 ```bash
-truncate -s 1800M dl_hieu1/bigfile_1.8GB.bin
+mkdir -p dl_hieu1 && truncate -s 1800M dl_hieu1/bigfile_1.8GB.bin
 ```
 
 ---
@@ -37,11 +37,12 @@ truncate -s 1800M dl_hieu1/bigfile_1.8GB.bin
 ## 1. Mở bài — giới thiệu kiến trúc (chưa cần gõ gì)
 
 Nói trước vài câu: hệ thống gồm 2 vai trò —
-- **Tracker**: giữ danh sách "ai đang share file gì", không lưu file
-  thật, chỉ làm trung gian giới thiệu.
+- **Tracker**: giữ danh sách "ai đang share file gì", và cũng là nơi
+  mọi dữ liệu file đi qua lúc tải (relay) — nhưng chỉ chuyển tiếp trong
+  RAM, không lưu lại bản sao file thật.
 - **Peer**: vừa có thể chia sẻ file của mình, vừa tải file của người
   khác. Dữ liệu không đi thẳng giữa hai Peer — mọi chunk đều đi qua
-  Tracker (relay thuần), Tracker chỉ chuyển tiếp chứ không lưu file.
+  Tracker (relay thuần).
 
 Rồi mới bắt đầu bật tracker lên.
 
@@ -60,7 +61,7 @@ vai người chia sẻ file, bob đóng vai người đi tải."
 share <file-path>
 ```
 (`<file-path>` là file thật bạn muốn demo, đường dẫn tương đối tính từ
-thư mục repo `btl/` — xem `docs/HUONG_DAN_DEMO.md` nếu cần trỏ sang file
+thư mục gốc repo — xem `docs/HUONG_DAN_DEMO.md` nếu cần trỏ sang file
 bên Windows từ WSL)
 
 → thấy `SHARED ...` — tức là Tracker đã ghi nhận.
@@ -69,8 +70,10 @@ Gõ tiếp `shares` ở panel alice → in lại toàn bộ danh sách alice đa
 chia sẻ (lúc này có 1 file).
 
 Sang panel `bob`, gõ `list` → thấy đúng file alice vừa share, kèm tên
-chủ sở hữu và kích thước. Đây chính là lúc nói: "Tracker đóng vai trò
-y hệt 1 cuốn danh bạ — chỉ biết ai có gì, không hề giữ bản sao file."
+chủ sở hữu và kích thước. Đây chính là lúc nói: "Ở bước này Tracker
+giống 1 cuốn danh bạ — chỉ biết ai có gì. Lúc tải thật (mục 3), Tracker
+sẽ còn relay toàn bộ dữ liệu file, nhưng vẫn không giữ lại bản sao nào
+cả."
 
 Thử thêm `search <tên file>` (tìm đúng) và `search khongtontai` (tìm
 sai tên) để thấy phản hồi rõ ràng cả 2 trường hợp.

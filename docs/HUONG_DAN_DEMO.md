@@ -205,7 +205,7 @@ dõi được từng yêu cầu đề bài.
 ## 1. Build
 
 ```sh
-cd btl
+cd <đường-dẫn-tới-repo>    # thư mục gốc repo sau khi clone (IT4062-nhom7)
 make clean && make
 ```
 
@@ -297,8 +297,7 @@ sánh hiệu năng RWND vs cửa sổ cố định.
 ## 4. Kịch bản demo đầy đủ (3 terminal)
 
 Chuẩn bị trước:
-- 3 terminal, tất cả `cd` vào thư mục project đã build (`cd btl` hoặc
-  thư mục repo tương ứng).
+- 3 terminal, tất cả `cd` vào thư mục gốc repo đã build.
 - 1 file thật bất kỳ để chia sẻ, gọi tắt là `<file-path>` bên dưới
   (tên có dấu/khoảng trắng vẫn chạy được, không cần ngoặc kép; nên chọn
   file đủ lớn để thấy rõ `PROGRESS` chạy qua nhiều dòng). Xem trước
