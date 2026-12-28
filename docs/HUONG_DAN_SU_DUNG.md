@@ -77,7 +77,7 @@ dòng một lệnh.
 | `shares` | Liệt kê file đang chia sẻ của chính mình (không cần hỏi Tracker, đọc từ danh sách cục bộ) | `SHARE_ENTRY report.pdf 2048576 /path/report.pdf` ... `SHARES_END <n>` |
 | `list` | Liệt kê toàn bộ catalog trên Tracker (mọi người đang chia sẻ gì) | `FILE alice 2048576 report.pdf` ... `LIST_END <n>` |
 | `search <từ khoá>` | Tìm file theo một phần tên, không phân biệt hoa/thường | giống `list` nhưng chỉ các mục khớp |
-| `get <chủ file> <tên file>` | Tải 1 file về; tên file có thể chứa khoảng trắng (phần còn lại của dòng sau tên chủ file) | `GET_STARTED tid=1 name=report.pdf size=2048576 chunks=126 streams=1`, nhiều dòng `PROGRESS ...`, cuối cùng `DOWNLOADED name=report.pdf as=report.pdf bytes=2048576 sha256=<64 hex>` |
+| `get <chủ file> <tên file>` | Tải 1 file về; tên file có thể chứa khoảng trắng (phần còn lại của dòng sau tên chủ file) | `GET_STARTED tid=1 name=report.pdf size=2048576 chunks=126 streams=4`, nhiều dòng `PROGRESS ...`, cuối cùng `DOWNLOADED name=report.pdf as=report.pdf bytes=2048576 sha256=<64 hex>` |
 | `cancel` | Huỷ phiên tải đang chạy (nếu có) | `CANCELLED name=report.pdf` |
 | `status` | Trạng thái kết nối Tracker, tên file đang tải (nếu có), số phiên đang gửi cho người khác | `STATUS tracker=READY download=none uploads=0` |
 | `help` | In gọn danh sách lệnh | `commands: share <path> | unshare <name> | shares | list | search <kw> | get <owner> <name> | cancel | status | quit | help` |
@@ -90,7 +90,7 @@ tải xong trước.
 Bên nguồn (người đang chia sẻ, khi có người khác `get`) tự in thêm, không
 cần gõ gì:
 ```
-SEND_START tid=1 name=report.pdf requester=bob streams=1
+SEND_START tid=1 name=report.pdf requester=bob streams=4
 STATS role=source tid=1 chunks=126 sent=126 resent=0 max_inflight=8
 SENT_OK tid=1 name=report.pdf
 ```
@@ -221,7 +221,7 @@ list
 # -> FILE alice 2048576 report.pdf
 # -> LIST_END 1
 get alice report.pdf
-# -> GET_STARTED tid=1 name=report.pdf size=2048576 chunks=126 streams=1
+# -> GET_STARTED tid=1 name=report.pdf size=2048576 chunks=126 streams=4
 # -> PROGRESS name=report.pdf pct=42 chunks=53/126 rate_mbs=8.1
 # -> DOWNLOADED name=report.pdf as=report.pdf bytes=2048576 sha256=<64 hex>
 ```
