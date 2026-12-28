@@ -2,13 +2,13 @@
 # tools/bench.sh — đo thông lượng thật trên localhost khi tải cùng 1 file
 # với các giá trị --streams khác nhau (1, 2, 4, 8). Không cần sudo (khác
 # tests/netem.sh); dùng để có số liệu kiểm chứng nhanh, không thay thế đo
-# mạng thật (docs/BAO_CAO.md mục 7).
+# mạng thật (xem docs/PERFORMANCE.md mục 5).
 #
 # Kịch bản "K người tải đồng thời từ 1 nguồn" (SESSIONS_PER_SOURCE) đã có
 # sẵn và đã chạy ổn định nhiều lần trong tests/e2e_catalog.sh (kịch bản
 # "busy_limit", chạy qua `make test`) — dùng lại test đó thay vì viết lại
 # ở đây; số liệu thông lượng tổng hợp khi K=10 đã đo và ghi ở
-# docs/BAO_CAO.md mục 4.2 (file 20 MB và 1 GB).
+# docs/PERFORMANCE.md mục 2.2 (file 20 MB và 1 GB).
 #
 # Dùng:
 #   tools/bench.sh [SIZE_MB]   # mặc định SIZE_MB=20

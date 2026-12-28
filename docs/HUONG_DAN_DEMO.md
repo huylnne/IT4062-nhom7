@@ -2,23 +2,33 @@
 
 Tài liệu này hướng dẫn build, chạy, và trình bày demo cho chương trình.
 Kiến trúc/giao thức chi tiết xem `SPEC v2` và `NOTES.md`; tiến độ/kết quả
-test xem `docs/BAO_CAO.md`.
+test xem `README.md` (mục "Tiến độ theo mốc") và `NOTES.md`; cách dùng
+đầy đủ (mọi tham số, mọi lệnh, Test UI) xem `docs/HUONG_DAN_SU_DUNG.md`.
 
 Ghi chú hiệu năng và cách đo lại số liệu localhost: xem `docs/PERFORMANCE.md`.
 Hỏi–đáp nhanh "vì sao thiết kế như vậy" (để ôn trước khi bảo vệ): xem
 `docs/DESIGN_QA.md`.
 
 Đã build xong (`bin/tracker`, `bin/peer`) thì làm thẳng mục 0 bên dưới —
-đây là kịch bản demo chính, bám theo đúng từng yêu cầu đề bài ở mục 1.1
-của `docs/BAO_CAO.md`. Mục 1 trở đi là build/CLI/kịch bản mở rộng, dùng
+đây là kịch bản demo chính, bám theo đúng từng yêu cầu đề bài (bảng đối
+chiếu ngay dưới đây). Mục 1 trở đi là build/CLI/kịch bản mở rộng, dùng
 để tra cứu khi cần.
 
-## 0. Kịch bản demo bám sát yêu cầu đề bài (mục 1.1 BAO_CAO.md)
+## 0. Kịch bản demo bám sát yêu cầu đề bài
 
-Bảng yêu cầu đề bài (mục 1.1) có 4 ý, cộng thêm phần "tình huống lỗi"
-mục 4.1 cũng nằm trong phạm vi đã cam kết "đã cài đặt và kiểm thử
-xong". Demo dưới đây đi lần lượt từng ý, mỗi ý có lệnh cụ thể + output
-kỳ vọng.
+**Đối chiếu yêu cầu đề bài:**
+
+| Yêu cầu của đề | Cách nhóm đáp ứng |
+|---|---|
+| Server giữ thông tin file các client chia sẻ | Tracker giữ catalog (tên file, dung lượng, chủ file), cập nhật khi có người chia sẻ, gỡ file hoặc thoát. |
+| Tìm file, trả về danh sách nguồn | Lệnh `list` (xem tất cả) và `search` (tìm theo từ khóa). |
+| Điều phối truyền file giữa hai client | Lệnh `get`: file đi qua Tracker (relay), cửa sổ gửi co giãn theo RWND (tối đa 32 chunk), có thể dùng nhiều kênh dữ liệu song song (1/2/4/8). |
+| Truyền file lớn đúng và đủ | Cắt file thành chunk có đánh số; chunk lỗi hoặc thiếu thì chỉ gửi lại chunk đó; cuối cùng so SHA-256 của cả file. |
+
+Bảng này có 4 ý, cộng thêm phần "tình huống lỗi" (mục 0.5 bên dưới và
+`docs/HUONG_DAN_SU_DUNG.md` mục 2.4) cũng nằm trong phạm vi đã cài đặt
+và kiểm thử xong (`make test` xanh hết, xem README.md). Demo dưới đây
+đi lần lượt từng ý, mỗi ý có lệnh cụ thể + output kỳ vọng.
 
 Chuẩn bị: 3 terminal (Tracker, alice, bob), đều `cd` vào thư mục
 project. Dùng luôn 1 file thật bất kỳ để demo, gọi tắt là `<file-path>`

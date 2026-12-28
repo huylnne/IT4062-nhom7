@@ -5,6 +5,12 @@ ghi/phiên tải). C11, POSIX sockets, `poll()`. Giao thức đầy đủ nằm 
 `SPEC v2` (tài liệu đặc tả của dự án); `NOTES.md` ghi mọi chỗ cài đặt phải
 tự quyết định hoặc còn thiếu.
 
+Tài liệu đầy đủ hơn:
+- [`docs/HUONG_DAN_CAI_DAT.md`](docs/HUONG_DAN_CAI_DAT.md) — cài đặt máy,
+  lấy mã nguồn, build, kiểm tra cài đặt, chạy trên nhiều máy, lỗi thường gặp.
+- [`docs/HUONG_DAN_SU_DUNG.md`](docs/HUONG_DAN_SU_DUNG.md) — mọi tham số
+  dòng lệnh, mọi lệnh CLI, giao diện web Test UI, ví dụ phiên làm việc.
+
 ## Build
 
 ```sh
